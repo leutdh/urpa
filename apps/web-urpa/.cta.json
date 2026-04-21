@@ -1,0 +1,32 @@
+{
+  "projectName": "web-urpa",
+  "mode": "file-router",
+  "typescript": true,
+  "packageManager": "pnpm",
+  "includeExamples": true,
+  "tailwind": true,
+  "addOnOptions": {
+    "drizzle": {
+      "database": "postgresql"
+    }
+  },
+  "envVarValues": {
+    "VITE_CLERK_PUBLISHABLE_KEY": "assdasd"
+  },
+  "git": false,
+  "install": true,
+  "routerOnly": false,
+  "version": 1,
+  "framework": "react",
+  "chosenAddOns": [
+    "eslint",
+    "nitro",
+    "clerk",
+    "drizzle",
+    "form",
+    "shadcn",
+    "t3env",
+    "tanstack-query",
+    "neon"
+  ]
+}
