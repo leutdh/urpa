@@ -20,7 +20,7 @@ router.get('/', async (req, res, next) => {
 // GET /organizadores/:id — uno (público)
 router.get('/:id', async (req, res, next) => {
     try {
-        const id = parseInt(req.params.id)
+        const id = parseInt(req.params.id as string)
         if (isNaN(id)) throw new AppError('ID inválido', 400)
 
         const organizador = await OrganizadoresService.getById(id)
@@ -45,7 +45,7 @@ router.post('/', requireAdminUrpa, validate(crearOrganizadorSchema), async (req,
 // PUT /organizadores/:id — actualizar (requireAdminUrpa)
 router.put('/:id', requireAdminUrpa, validate(actualizarOrganizadorSchema), async (req, res, next) => {
     try {
-        const id = parseInt(req.params.id)
+        const id = parseInt(req.params.id as string)
         if (isNaN(id)) throw new AppError('ID inválido', 400)
 
         const organizador = await OrganizadoresService.actualizar(id, req.body)
@@ -60,7 +60,7 @@ router.put('/:id', requireAdminUrpa, validate(actualizarOrganizadorSchema), asyn
 // DELETE /organizadores/:id — eliminar (requireAdminUrpa)
 router.delete('/:id', requireAdminUrpa, async (req, res, next) => {
     try {
-        const id = parseInt(req.params.id)
+        const id = parseInt(req.params.id as string)
         if (isNaN(id)) throw new AppError('ID inválido', 400)
 
         const resultado = await OrganizadoresService.eliminar(id)
@@ -73,7 +73,7 @@ router.delete('/:id', requireAdminUrpa, async (req, res, next) => {
 // GET /organizadores/:id/series — series de un organizador (público)
 router.get('/:id/series', async (req, res, next) => {
     try {
-        const id = parseInt(req.params.id)
+        const id = parseInt(req.params.id as string)
         if (isNaN(id)) throw new AppError('ID inválido', 400)
 
         const series = await OrganizadoresService.getSeries(id)
@@ -86,7 +86,7 @@ router.get('/:id/series', async (req, res, next) => {
 // POST /organizadores/:id/series — crear serie (requireAdminUrpa)
 router.post('/:id/series', requireAdminUrpa, validate(crearSerieSchema), async (req, res, next) => {
     try {
-        const id = parseInt(req.params.id)
+        const id = parseInt(req.params.id as string)
         if (isNaN(id)) throw new AppError('ID inválido', 400)
 
         const serie = await OrganizadoresService.crearSerie({ ...req.body, organizadorId: id })
@@ -99,7 +99,7 @@ router.post('/:id/series', requireAdminUrpa, validate(crearSerieSchema), async (
 // PUT /organizadores/series/:id — actualizar serie (requireAdminUrpa)
 router.put('/series/:id', requireAdminUrpa, validate(actualizarSerieSchema), async (req, res, next) => {
     try {
-        const id = parseInt(req.params.id)
+        const id = parseInt(req.params.id as string)
         if (isNaN(id)) throw new AppError('ID inválido', 400)
 
         const serie = await OrganizadoresService.actualizarSerie(id, req.body)
@@ -114,7 +114,7 @@ router.put('/series/:id', requireAdminUrpa, validate(actualizarSerieSchema), asy
 // DELETE /organizadores/series/:id — eliminar serie (requireAdminUrpa)
 router.delete('/series/:id', requireAdminUrpa, async (req, res, next) => {
     try {
-        const id = parseInt(req.params.id)
+        const id = parseInt(req.params.id as string)
         if (isNaN(id)) throw new AppError('ID inválido', 400)
 
         const resultado = await OrganizadoresService.eliminarSerie(id)

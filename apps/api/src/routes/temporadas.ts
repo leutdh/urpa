@@ -42,7 +42,7 @@ router.post('/', requireAdminUrpa, validate(crearTemporadaSchema), async (req, r
 // PUT /temporadas/:id/activar — activar una temporada (requireAdminUrpa)
 router.put('/:id/activar', requireAdminUrpa, async (req, res, next) => {
     try {
-        const id = parseInt(req.params.id)
+        const id = parseInt(req.params.id as string)
         if (isNaN(id)) throw new AppError('ID inválido', 400)
 
         const temporada = await TemporadasService.activar(id)

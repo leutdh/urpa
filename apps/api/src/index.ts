@@ -21,7 +21,7 @@ const ALLOWED_ORIGINS = [
   'http://localhost:3001',
   process.env.WEB_URPA_URL,
   process.env.WEB_TORNEO_URL,
-].filter(Boolean)
+].filter(Boolean) as string[]
 
 app.use(cors({ origin: ALLOWED_ORIGINS, credentials: true }))
 app.use('/webhooks', express.raw({ type: 'application/json' }))

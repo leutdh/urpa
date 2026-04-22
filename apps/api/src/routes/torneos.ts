@@ -1,51 +1,50 @@
 import { Router } from 'express'
 import { TorneosService } from '../services/torneos.service'
+import { AppError } from '../middleware/errorHandler'
 
 const router = Router()
 
-// GET /torneos - todos los torneos
-router.get('/', async (req, res) => {
+router.get('/', async (req, res, next) => {
     try {
         const todos = await TorneosService.getAll()
         res.json(todos)
     } catch (error) {
-        res.status(500).json({ error: 'Error al obtener torneos' })
+        next(error)
     }
 })
 
-// GET /torneos/abiertos - solo torneos abiertos
-router.get('/abiertos', async (req, res) => {
+router.get('/abiertos', async (req, res, next) => {
     try {
         const abiertos = await TorneosService.getAbiertos()
         res.json(abiertos)
     } catch (error) {
-        res.status(500).json({ error: 'Error al obtener torneos abiertos' })
+        next(error)
     }
 })
 
-// GET /torneos/:id - detalle de un torneo
-router.get('/:id', async (req, res) => {
+router.get('/:id', async (req, res, next) => {
     try {
         const id = parseInt(req.params.id)
+        if (isNaN(id)) throw new AppError('ID inválido', 400)
+
         const torneo = await TorneosService.getById(id)
-        if (!torneo) {
-            res.status(404).json({ error: 'Torneo no encontrado' })
-            return
-        }
+        if (!torneo) throw new AppError('Torneo no encontrado', 404)
+
         res.json(torneo)
     } catch (error) {
-        res.status(500).json({ error: 'Error al obtener torneo' })
+        next(error)
     }
 })
 
-// GET /torneos/:id/sedes
-router.get('/:id/sedes', async (req, res) => {
+router.get('/:id/sedes', async (req, res, next) => {
     try {
         const id = parseInt(req.params.id)
+        if (isNaN(id)) throw new AppError('ID inválido', 400)
+
         const sedesDelTorneo = await TorneosService.getSedes(id)
         res.json(sedesDelTorneo)
     } catch (error) {
-        res.status(500).json({ error: 'Error al obtener sedes' })
+        next(error)
     }
 })
 
