@@ -30,3 +30,19 @@ export type Organizador = {
     logoUrl: string | null
     contacto: string | null
 }
+
+export type Temporada = {
+  id: number
+  nombre: string
+  fechaInicio: string
+  fechaFin: string
+  activa: boolean
+}
+
+export type FotoTorneo = {
+  id: number
+  torneoId: number
+  url: string
+  descripcion: string | null
+  uploadedAt: string
+}
